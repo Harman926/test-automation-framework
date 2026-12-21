@@ -1,8 +1,9 @@
+import os
+import allure
 import pytest
 from selenium import webdriver
 from api.booking_client import BookingClient
-import os
-import allure
+
 @pytest.fixture
 def client():
     api = BookingClient()
