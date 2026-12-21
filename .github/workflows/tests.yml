@@ -11,3 +11,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python -m pytest -v
+      - name: Allure report
+        if: always()
+        run: npx --yes allure-commandline@2.29.0 generate allure-results -o allure-report --clean
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-report
+          path: allure-report

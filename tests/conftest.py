@@ -2,7 +2,7 @@ import pytest
 from selenium import webdriver
 from api.booking_client import BookingClient
 import os
-
+import allure
 @pytest.fixture
 def client():
     api = BookingClient()
@@ -43,3 +43,11 @@ def driver():
     browser = webdriver.Chrome(options=options)
     yield browser
     browser.quit()
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    driver = item.funcargs.get("driver")
+    if driver and report.when == "call" and report.failed:
+        allure.attach(driver.get_screenshot_as_png(), "screenshot",
+                      allure.attachment_type.PNG)
